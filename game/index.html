@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner — Turn-Based Squad Tactics</title>
+<meta name="description" content="Command four heroes across ember-scarred battlefields in a complete turn-based tactics game. Cover, high ground, abilities, enemy AI and three missions — all drawn and synthesised in code.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>
+      <div><h1>ASHEN BANNER</h1><p>turn-based squad tactics</p></div>
+    </div>
+    <div id="mission-banner" class="mission-banner">Raise the banner</div>
+    <nav class="top-actions">
+      <button id="btn-help" type="button" title="Help (H)">? Help</button>
+      <button id="btn-mute" type="button" title="Mute (M)">♪ Sound on</button>
+      <button id="btn-menu" type="button" title="Back to the war table">War table</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="800" height="640" tabindex="0" aria-label="Battlefield grid"></canvas>
+      <div id="phase-ribbon" class="hidden"></div>
+
+      <div id="overlay"></div>
+    </section>
+
+    <aside id="panel">
+      <div id="turn-card" class="card">
+        <div class="turn-line"><span id="turn-label">—</span><span id="score-label"></span></div>
+        <div id="objective"></div>
+        <div id="squad-pips"></div>
+      </div>
+
+      <div id="unit-card" class="card">
+        <div id="unit-head"><span id="unit-portrait"></span>
+          <div><div id="unit-name">No unit selected</div><div id="unit-class">Pick a hero on the field</div></div>
+          <div id="unit-ap" title="Action points"></div>
+        </div>
+        <div class="hp-row"><div class="hp-track"><div id="unit-hp-fill"></div></div><span id="unit-hp-text"></span></div>
+        <div id="unit-stats"></div>
+        <div id="unit-status"></div>
+      </div>
+
+      <div id="actions" class="card">
+        <div class="card-title">Orders</div>
+        <div id="action-buttons"></div>
+        <button id="btn-end-turn" type="button">End turn ⏎</button>
+        <p class="hint">Click a hero, then a blue tile to move or a red foe to strike. Keys: Tab next hero · 1–3 orders · arrows + Enter aim · Esc cancel · H help · M mute.</p>
+      </div>
+
+      <div id="forecast" class="card hidden"></div>
+
+      <div id="log-card" class="card">
+        <div class="card-title">Battle chronicle</div>
+        <ol id="log"></ol>
+      </div>
+    </aside>
+  </main>
+  <footer>Every sprite is drawn in code and every sound synthesised with WebAudio — no assets, no network requests. Seed <span id="seed-label"></span></footer>
+</div>
+<script src="src/data.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
